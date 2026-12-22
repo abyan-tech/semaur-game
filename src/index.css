@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #ece4c9;
+  background: #071811;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --sans: Inter, Arial, sans-serif;
+}
+
+html { scroll-behavior:smooth; }
+body { margin:0; min-width:320px; min-height:100vh; }
+button, input { font:inherit; }
