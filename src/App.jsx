@@ -43,6 +43,7 @@ export default function App() {
 
 function AppContent() {
   const [page, setPage] = useState('home')
+  const [menuOpen, setMenuOpen] = useState(false)
   const [theme, setTheme] = useState(() => localStorage.getItem('watu-semaur-theme') || 'light')
   const { transition } = useAdventureAudio()
   const [saved, setSaved] = useState(() => {
@@ -85,6 +86,11 @@ function AppContent() {
     document.getElementById('journey-map')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  function openDestination(destination) {
+    setMenuOpen(false)
+    setPage(destination)
+  }
+
   return (
     <main className="cinematic-home">
       <nav className="minimal-nav" aria-label="Main navigation">
@@ -94,11 +100,30 @@ function AppContent() {
           <div className="quest-rail"><i style={{ width: `${progress}%` }} /></div>
         </div>
         <div className="nav-score"><small>Gold</small><strong>{totalScore}</strong></div>
-        <AudioSettings compact />
-        <button className={`theme-toggle ${theme}`} onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
-          <span className="theme-orbit"><i /></span>
+        <div className="desktop-nav-tools">
+          <AudioSettings compact />
+          <button className={`theme-toggle ${theme}`} onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
+            <span className="theme-orbit"><i /></span>
+          </button>
+        </div>
+        <button className={`menu-toggle ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label="Open navigation menu">
+          <i /><i /><i />
         </button>
       </nav>
+      <div id="mobile-menu" className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
+        <button onClick={() => { setMenuOpen(false); enterMap() }}>Journey map</button>
+        {destinations.map((destination) => (
+          <button key={destination.id} onClick={() => openDestination(destination.id)}>
+            <span>{destination.number}</span>{destination.gameTitle}
+          </button>
+        ))}
+        <div className="mobile-menu-tools">
+          <AudioSettings compact />
+          <button className={`theme-toggle ${theme}`} onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
+            <span className="theme-orbit"><i /></span>
+          </button>
+        </div>
+      </div>
 
       <section className="cinematic-hero">
         <div className="illustrated-landscape" role="img" aria-label="Illustrated Watu Semaur rock formation surrounded by tropical hills and vegetation" />

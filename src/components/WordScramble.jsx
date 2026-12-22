@@ -40,6 +40,14 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
     playEffect('remove')
   }
 
+  function resetLetters() {
+    setLetterPool(item.scrambled.split('').map((letter, letterIndex) => ({ letter, id: `${letter}-${letterIndex}-${item.word}` })))
+    setSelectedLetters([])
+    setAnswer('')
+    setFeedback('')
+    playEffect('remove')
+  }
+
   function updateAnswer(event) {
     const next = event.target.value
     if (next.length < answer.length) playEffect('remove')
@@ -96,6 +104,7 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
         {feedback && <p className={`feedback ${feedback.startsWith('Correct') ? 'correct' : 'incorrect'}`}>{feedback}</p>}
         <div className="action-row">
           <button className="button secondary" onClick={() => { playEffect('hint'); setHint(true) }}>Hint</button>
+          <button className="button secondary" onClick={resetLetters}>Reset</button>
           <button className="button primary" onClick={() => { playEffect('button'); check() }}>Check answer</button>
         </div>
       </div>
