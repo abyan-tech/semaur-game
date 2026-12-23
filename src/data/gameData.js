@@ -1,47 +1,94 @@
 export const scrambleWords = [
-  { word: 'offerings', hint: 'Traditional items placed for ritual purposes.', scrambled: 'FSOINEFGRS' },
-  { word: 'newlywed', hint: 'A couple who has recently married.', scrambled: 'YWDNLUEE' },
-  { word: 'mysterious', hint: 'Difficult or impossible to explain.', scrambled: 'REYSMTOUIS' },
-  { word: 'watu', hint: 'Javanese word for stone.', scrambled: 'UAWT' },
-  { word: 'eternal', hint: 'Existing without beginning or end.', scrambled: 'LANTEER' },
+  { word: 'MAP', hint: 'It shows places and directions.', scrambled: 'PAM' },
+  { word: 'TREE', hint: 'It has a trunk and leaves.', scrambled: 'EERT' },
+  { word: 'WIFE', hint: 'A married woman.', scrambled: 'FIWE' },
+  { word: 'STONE', hint: 'A hard, natural rock.', scrambled: 'NOSTE' },
+  { word: 'FROG', hint: 'A small amphibian that jumps.', scrambled: 'GFRO' },
 ]
 
-export const storyEvents = [
-  { id: 'couple', text: 'A newlywed couple travels through Ngrayun, Ponorogo.', explanation: 'The journey begins in Ngrayun with the newlywed couple.' },
-  { id: 'offerings', text: 'The wife eats traditional offerings under a tree and disappears mysteriously.', explanation: 'The offerings become the cause of the wife’s supernatural disappearance.' },
-  { id: 'voice', text: 'The husband hears her voice calling, but cannot find her.', explanation: 'He can hear his wife, yet the voice leads nowhere.' },
-  { id: 'wish', text: 'At Watu Semaur, the husband wishes to reunite with his wife.', explanation: 'His desperation brings him to Watu Semaur and he makes his wish.' },
-  { id: 'kodok', text: 'The husband transforms into the frog-shaped stone Batu Kodok.', explanation: 'The mysterious voice accepts his wish and he becomes Batu Kodok.' },
-  { id: 'semaur', text: 'The wife becomes Watu Semaur, and both symbolize eternal love.', explanation: 'Their transformations preserve their connection and symbolize eternal love.' },
+export const storyQuestions = [
+  {
+    id: 'missing-wife',
+    title: 'The Missing Wife (Watu Semaur)',
+    events: [
+      { id: 'wife-disappears', text: 'The wife disappears.' },
+      { id: 'visits-ngrayun', text: 'The couple visits Ngrayun.' },
+      { id: 'wife-eats', text: 'The wife eats the food.' },
+      { id: 'looks-for-wife', text: 'The husband looks for his wife.' },
+      { id: 'leaves-near-tree', text: 'The husband leaves his wife near a tree.' },
+    ],
+    answer: ['visits-ngrayun', 'leaves-near-tree', 'wife-eats', 'wife-disappears', 'looks-for-wife'],
+  },
+  {
+    id: 'forest-trip',
+    title: 'A Trip to the Forest',
+    events: [
+      { id: 'take-pictures', text: 'They take pictures of the trees.' },
+      { id: 'arrive-forest', text: 'They arrive at the forest.' },
+      { id: 'go-home', text: 'They go home happily.' },
+      { id: 'walk-forest', text: 'They walk around the forest.' },
+    ],
+    answer: ['arrive-forest', 'walk-forest', 'take-pictures', 'go-home'],
+  },
+  {
+    id: 'big-stone',
+    title: 'The Big Stone (Watu Semaur)',
+    events: [
+      { id: 'says-yes', text: 'He says, "Yes!"' },
+      { id: 'sees-stone', text: 'He sees a big stone.' },
+      { id: 'find-wife', text: 'He wants to find his wife.' },
+      { id: 'strange-voice', text: 'A strange voice asks him a question.' },
+    ],
+    answer: ['sees-stone', 'find-wife', 'strange-voice', 'says-yes'],
+  },
+  {
+    id: 'fun-day',
+    title: 'A Fun Day',
+    events: [
+      { id: 'eat-lunch', text: 'They eat their lunch.' },
+      { id: 'beautiful-place', text: 'They go to a beautiful place.' },
+      { id: 'play-together', text: 'They play together.' },
+      { id: 'go-home-day', text: 'They go home.' },
+    ],
+    answer: ['beautiful-place', 'play-together', 'eat-lunch', 'go-home-day'],
+  },
+  {
+    id: 'legend',
+    title: 'The Legend of Watu Semaur',
+    events: [
+      { id: 'husband-batu-kodok', text: 'The husband becomes Batu Kodok.' },
+      { id: 'wife-watu-semaur', text: 'The wife becomes Watu Semaur.' },
+      { id: 'become-stones', text: 'They become stones.' },
+      { id: 'stay-forever', text: 'They stay together forever.' },
+    ],
+    answer: ['husband-batu-kodok', 'wife-watu-semaur', 'become-stones', 'stay-forever'],
+  },
 ]
 
 export const sentences = [
   {
-    id: 'couple',
-    words: ['The', 'newlywed', 'couple', 'travels', 'through', 'Ngrayun'],
-    answer: 'The newlywed couple travels through Ngrayun.',
-    translation: 'Pasangan yang baru menikah itu melakukan perjalanan melalui Ngrayun.',
-    explanation: 'The sentence is in present tense and correctly places the subject before the verb.',
+    id: 'visits-ngrayun',
+    words: ['visits', 'couple', 'Ngrayun', 'the'],
+    answer: 'The couple visits Ngrayun.',
   },
   {
-    id: 'offerings',
-    words: ['The', 'wife', 'eats', 'traditional', 'offerings', 'under', 'a', 'tree'],
-    answer: 'The wife eats traditional offerings under a tree.',
-    translation: 'Istri itu memakan sesajen tradisional di bawah pohon.',
-    explanation: '“Traditional offerings” is a natural noun phrase, followed by the location “under a tree.”',
+    id: 'wife-waits',
+    words: ['under', 'wife', 'the', 'tree', 'waits', 'the'],
+    answer: 'The wife waits under the tree.',
   },
   {
-    id: 'wish',
-    words: ['He', 'makes', 'a', 'wish', 'to', 'be', 'with', 'his', 'wife', 'at', 'the', 'stone'],
-    answer: 'He makes a wish to be with his wife at the stone.',
-    translation: 'Ia membuat permintaan untuk bersama istrinya di batu itu.',
-    explanation: 'The phrase “make a wish” is followed by “to” plus the intended result.',
+    id: 'looks-for-wife',
+    words: ['husband', 'his', 'looks', 'wife', 'for', 'the'],
+    answer: 'The husband looks for his wife.',
   },
   {
-    id: 'love',
-    words: ['Their', 'transformation', 'symbolizes', 'eternal', 'love'],
-    answer: 'Their transformation symbolizes eternal love.',
-    translation: 'Transformasi mereka melambangkan cinta abadi.',
-    explanation: 'The subject “transformation” agrees with the verb “symbolizes.”',
+    id: 'stone-big',
+    words: ['big', 'is', 'stone', 'the'],
+    answer: 'The stone is big.',
+  },
+  {
+    id: 'stay-together',
+    words: ['together', 'forever', 'stay', 'they'],
+    answer: 'They stay together forever.',
   },
 ]

@@ -3,6 +3,15 @@ import { scrambleWords } from '../data/gameData'
 import { Completion, GameShell } from './GameShell'
 import { useAdventureAudio } from '../audio/AdventureAudioProvider'
 
+function shuffle(values) {
+  const next = [...values]
+  for (let i = next.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[next[i], next[j]] = [next[j], next[i]]
+  }
+  return next
+}
+
 export default function WordScramble({ onComplete, onExit, theme, onToggleTheme }) {
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState('')
@@ -11,20 +20,27 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
   const [hint, setHint] = useState(false)
   const [done, setDone] = useState(false)
   const [letterPool, setLetterPool] = useState([])
+  const [randomizedLetters, setRandomizedLetters] = useState([])
   const [selectedLetters, setSelectedLetters] = useState([])
   const { playEffect } = useAdventureAudio()
   const item = scrambleWords[index]
 
   useEffect(() => {
-    setLetterPool(item.scrambled.split('').map((letter, letterIndex) => ({ letter, id: `${letter}-${letterIndex}-${item.word}` })))
+    let letters = shuffle(item.scrambled.split(''))
+    if (letters.join('').toUpperCase() === item.word && letters.length > 1) {
+      letters = [...letters.slice(1), letters[0]]
+    }
+    setRandomizedLetters(letters)
+    setLetterPool(letters.map((letter, letterIndex) => ({ letter, id: `${index}-${letterIndex}-${letter}-${item.word}` })))
     setSelectedLetters([])
-  }, [item])
+    setAnswer('')
+  }, [item, index])
 
   function selectLetter(letterEntry) {
     setLetterPool((current) => current.filter((entry) => entry.id !== letterEntry.id))
     setSelectedLetters((current) => {
       const next = [...current, letterEntry]
-      setAnswer(next.map((entry) => entry.letter).join('').toLowerCase())
+      setAnswer(next.map((entry) => entry.letter).join('').toUpperCase())
       return next
     })
     playEffect('letter')
@@ -33,7 +49,7 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
   function removeLetter(letterEntry) {
     setSelectedLetters((current) => {
       const next = current.filter((entry) => entry.id !== letterEntry.id)
-      setAnswer(next.map((entry) => entry.letter).join('').toLowerCase())
+      setAnswer(next.map((entry) => entry.letter).join('').toUpperCase())
       return next
     })
     setLetterPool((current) => [...current, letterEntry])
@@ -41,7 +57,7 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
   }
 
   function resetLetters() {
-    setLetterPool(item.scrambled.split('').map((letter, letterIndex) => ({ letter, id: `${letter}-${letterIndex}-${item.word}` })))
+    setLetterPool(randomizedLetters.map((letter, letterIndex) => ({ letter, id: `${index}-${letterIndex}-${letter}-${item.word}` })))
     setSelectedLetters([])
     setAnswer('')
     setFeedback('')
@@ -56,7 +72,7 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
   }
 
   function check() {
-    if (answer.trim().toLowerCase() === item.word) {
+    if (answer.trim().toUpperCase() === item.word) {
       playEffect('correct')
       const earned = score + 100
       setScore(earned)
@@ -68,11 +84,11 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
         if (index >= scrambleWords.length - 1) {
           setDone(true)
           onComplete('scramble', earned)
+          playEffect('victory')
         } else {
           playEffect('next')
           setIndex((value) => value + 1)
         }
-        if (index >= scrambleWords.length - 1) playEffect('victory')
       }, 650)
     } else {
       playEffect('wrong')
@@ -86,9 +102,9 @@ export default function WordScramble({ onComplete, onExit, theme, onToggleTheme 
     <GameShell title="Word Scramble" progress={(index + 1) / scrambleWords.length} onExit={onExit} theme={theme} onToggleTheme={onToggleTheme}>
       <div className="game-card">
         <p className="eyebrow">Word {index + 1} of {scrambleWords.length}</p>
-        <h2>Rearrange the letters</h2>
-        <div className="scramble-letters" aria-label={`Scrambled letters ${item.scrambled}`}>
-          {item.scrambled.split('').map((letter, i) => <span key={`${letter}-${i}`}>{letter}</span>)}
+        <h2>Arrange the scrambled letters to form the correct English word!</h2>
+        <div className="scramble-letters" aria-label={`Scrambled letters ${randomizedLetters.join(' ')}`}>
+          {randomizedLetters.map((letter, i) => <span key={`${letter}-${i}`}>{letter}</span>)}
         </div>
         <div className="letter-tray" aria-label="Letter tiles">
           {letterPool.map((entry) => <button key={entry.id} className="letter-tile" onClick={() => selectLetter(entry)}>{entry.letter}</button>)}
